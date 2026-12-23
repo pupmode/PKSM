@@ -87,6 +87,11 @@ PkmItemOverlay::PkmItemOverlay(ReplaceableScreen& screen, pksm::PKX& pkm)
                                   pksm::GameVersion::oldestVersion(pkm.generation()));
     for (auto i = availableItems.begin(); i != availableItems.end(); i++)
     {
+        if (*i >= (int)rawItems.size())
+        {
+            items.emplace_back(*i, "Item " + std::to_string(*i));
+            continue;
+        }
         if ((rawItems[*i].find("\uFF1F\uFF1F\uFF1F") != std::string::npos ||
                 rawItems[*i].find("???") != std::string::npos) ||
             (*i >= 807 && *i <= 835) || (*i >= 927 && *i <= 932))

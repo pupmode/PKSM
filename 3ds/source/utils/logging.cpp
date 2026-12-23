@@ -298,3 +298,9 @@ void Logging::exit()
         logFile = nullptr;
     }
 }
+
+void Logging::flush()
+{
+    std::lock_guard<std::mutex> lock(logMutex);
+    flushLogBuffer();
+}

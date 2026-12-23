@@ -56,6 +56,7 @@ namespace Logging
     void info(const std::string& message);
     void warning(const std::string& message);
     void error(const std::string& message);
+    void flush(void);
 
     template <typename... Args>
     void trace(std::format_string<Args...> fmt, Args&&... args)

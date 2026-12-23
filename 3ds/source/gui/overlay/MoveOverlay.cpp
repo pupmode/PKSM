@@ -33,6 +33,7 @@
 #include "sav/Sav.hpp"
 #include "utils.hpp"
 #include <set>
+#include "utils/logging.hpp"
 
 namespace
 {
@@ -78,13 +79,17 @@ MoveOverlay::MoveOverlay(ReplaceableScreen& screen, pksm::IPKFilterable& object,
             ? TitleLoader::save->availableMoves()
             : pksm::VersionTables::availableMoves(pksm::GameVersion::oldestVersion(gen));
     moves.reserve(availableMoves.size());
+    Logging::info("MoveOverlay: {} available moves, rawMoves size {}",
+    availableMoves.size(), rawMoves.size());
+    Logging::flush();
     for (auto i = availableMoves.begin(); i != availableMoves.end(); i++)
     {
         if (*i >= pksm::Move::BreakneckBlitzA && *i <= pksm::Move::TwinkleTackleB)
         {
             continue;
         }
-        moves.emplace_back(*i, rawMoves[u16(*i)]);
+        moves.emplace_back(*i,
+            u16(*i) < rawMoves.size() ? rawMoves[u16(*i)] : "Move " + std::to_string(u16(*i)));
     }
     std::sort(moves.begin(), moves.end(),
         [](const std::pair<pksm::Move, std::string>& pair1,
