@@ -431,6 +431,10 @@ namespace pksm
 
     void Sav7::dex(const PKX& pk)
     {
+        if (u16(pk.species()) > u16(Species::Zeraora))
+        {
+            return; // USUM dex bitfield cannot represent species >807
+        }
         if (!(availableSpecies().count(pk.species()) > 0) || pk.egg())
         {
             return;
@@ -520,6 +524,10 @@ namespace pksm
         for (const auto& spec : availableSpecies())
         {
             u16 species = u16(spec);
+            if (species > u16(Species::Zeraora))
+            {
+                break; // set is ordered; nothing past 807 is in the dex
+            }
             int forms   = formCount(spec);
             for (int form = 0; form < forms; form++)
             {
@@ -549,6 +557,10 @@ namespace pksm
         for (const auto& spec : availableSpecies())
         {
             u16 i        = u16(spec);
+            if (i > u16(Species::Zeraora))
+            {
+                break; // set is ordered; nothing past 807 is in the dex
+            }
             int bitIndex = (i - 1) & 7;
             int ofs      = PokeDex + 0x88 + ((i - 1) >> 3);
             if ((data[ofs] >> bitIndex & 1) != 0)

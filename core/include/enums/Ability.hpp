@@ -315,7 +315,55 @@ namespace pksm
                 GrimNeigh,
                 AsOneI,
                 AsOneG,
-
+                LingeringAroma,      // 268
+                SeedSower,
+                ThermalExchange,
+                AngerShell,
+                PurifyingSalt,
+                WellBakedBody,
+                WindRider,
+                GuardDog,
+                RockyPayload,
+                WindPower,
+                ZerotoHero,
+                Commander,
+                Electromorphosis,
+                Protosynthesis,
+                QuarkDrive,
+                GoodasGold,
+                VesselofRuin,
+                SwordofRuin,
+                TabletsofRuin,
+                BeadsofRuin,
+                OrichalcumPulse,
+                HadronEngine,
+                Opportunist,
+                CudChew,
+                Sharpness,
+                SupremeOverlord,
+                Costar,
+                ToxicDebris,
+                ArmorTail,
+                EarthEater,
+                MyceliumMight,
+                Hospitality,
+                MindsEye,
+                EmbodyAspect0,
+                EmbodyAspect1,
+                EmbodyAspect2,
+                EmbodyAspect3,
+                ToxicChain,
+                SupersweetSyrup,
+                TeraShift,
+                TeraShell,
+                TeraformZero,
+                PoisonPuppeteer,     // 310
+                PiercingDrill,       // 311 — mod customs
+                Dragonize,
+                MegaSol,
+                SpicySpray,
+                Eelevate,
+                FireMane,            // 316
                 INVALID [[maybe_unused]] =
                     std::numeric_limits<std::underlying_type_t<AbilityEnum>>::max()
             } v;
@@ -643,6 +691,55 @@ namespace pksm
         static constexpr internal::Ability_impl GrimNeigh{EnumType::GrimNeigh};
         static constexpr internal::Ability_impl AsOneI{EnumType::AsOneI};
         static constexpr internal::Ability_impl AsOneG{EnumType::AsOneG};
+        static constexpr internal::Ability_impl LingeringAroma{EnumType::LingeringAroma};          // 268
+        static constexpr internal::Ability_impl SeedSower{EnumType::SeedSower};                    // 269
+        static constexpr internal::Ability_impl ThermalExchange{EnumType::ThermalExchange};        // 270
+        static constexpr internal::Ability_impl AngerShell{EnumType::AngerShell};                  // 271
+        static constexpr internal::Ability_impl PurifyingSalt{EnumType::PurifyingSalt};            // 272
+        static constexpr internal::Ability_impl WellBakedBody{EnumType::WellBakedBody};            // 273
+        static constexpr internal::Ability_impl WindRider{EnumType::WindRider};                    // 274
+        static constexpr internal::Ability_impl GuardDog{EnumType::GuardDog};                      // 275
+        static constexpr internal::Ability_impl RockyPayload{EnumType::RockyPayload};              // 276
+        static constexpr internal::Ability_impl WindPower{EnumType::WindPower};                    // 277
+        static constexpr internal::Ability_impl ZerotoHero{EnumType::ZerotoHero};                  // 278
+        static constexpr internal::Ability_impl Commander{EnumType::Commander};                    // 279
+        static constexpr internal::Ability_impl Electromorphosis{EnumType::Electromorphosis};      // 280
+        static constexpr internal::Ability_impl Protosynthesis{EnumType::Protosynthesis};          // 281
+        static constexpr internal::Ability_impl QuarkDrive{EnumType::QuarkDrive};                  // 282
+        static constexpr internal::Ability_impl GoodasGold{EnumType::GoodasGold};                  // 283
+        static constexpr internal::Ability_impl VesselofRuin{EnumType::VesselofRuin};              // 284
+        static constexpr internal::Ability_impl SwordofRuin{EnumType::SwordofRuin};                // 285
+        static constexpr internal::Ability_impl TabletsofRuin{EnumType::TabletsofRuin};            // 286
+        static constexpr internal::Ability_impl BeadsofRuin{EnumType::BeadsofRuin};                // 287
+        static constexpr internal::Ability_impl OrichalcumPulse{EnumType::OrichalcumPulse};        // 288
+        static constexpr internal::Ability_impl HadronEngine{EnumType::HadronEngine};              // 289
+        static constexpr internal::Ability_impl Opportunist{EnumType::Opportunist};                // 290
+        static constexpr internal::Ability_impl CudChew{EnumType::CudChew};                        // 291
+        static constexpr internal::Ability_impl Sharpness{EnumType::Sharpness};                    // 292
+        static constexpr internal::Ability_impl SupremeOverlord{EnumType::SupremeOverlord};        // 293
+        static constexpr internal::Ability_impl Costar{EnumType::Costar};                          // 294
+        static constexpr internal::Ability_impl ToxicDebris{EnumType::ToxicDebris};                // 295
+        static constexpr internal::Ability_impl ArmorTail{EnumType::ArmorTail};                    // 296
+        static constexpr internal::Ability_impl EarthEater{EnumType::EarthEater};                  // 297
+        static constexpr internal::Ability_impl MyceliumMight{EnumType::MyceliumMight};            // 298
+        static constexpr internal::Ability_impl Hospitality{EnumType::Hospitality};                // 299
+        static constexpr internal::Ability_impl MindsEye{EnumType::MindsEye};                      // 300
+        static constexpr internal::Ability_impl EmbodyAspect0{EnumType::EmbodyAspect0};            // 301
+        static constexpr internal::Ability_impl EmbodyAspect1{EnumType::EmbodyAspect1};            // 302
+        static constexpr internal::Ability_impl EmbodyAspect2{EnumType::EmbodyAspect2};            // 303
+        static constexpr internal::Ability_impl EmbodyAspect3{EnumType::EmbodyAspect3};            // 304
+        static constexpr internal::Ability_impl ToxicChain{EnumType::ToxicChain};                  // 305
+        static constexpr internal::Ability_impl SupersweetSyrup{EnumType::SupersweetSyrup};        // 306
+        static constexpr internal::Ability_impl TeraShift{EnumType::TeraShift};                    // 307
+        static constexpr internal::Ability_impl TeraShell{EnumType::TeraShell};                    // 308
+        static constexpr internal::Ability_impl TeraformZero{EnumType::TeraformZero};              // 309
+        static constexpr internal::Ability_impl PoisonPuppeteer{EnumType::PoisonPuppeteer};        // 310
+        static constexpr internal::Ability_impl PiercingDrill{EnumType::PiercingDrill};            // 311 (mod custom)
+        static constexpr internal::Ability_impl Dragonize{EnumType::Dragonize};                    // 312
+        static constexpr internal::Ability_impl MegaSol{EnumType::MegaSol};                        // 313
+        static constexpr internal::Ability_impl SpicySpray{EnumType::SpicySpray};                  // 314
+        static constexpr internal::Ability_impl Eelevate{EnumType::Eelevate};                      // 315
+        static constexpr internal::Ability_impl FireMane{EnumType::FireMane};                      // 316
 
         static constexpr internal::Ability_impl INVALID{EnumType::INVALID};
     };

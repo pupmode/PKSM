@@ -40,6 +40,7 @@
 #include "utils/endian.hpp"
 
 #include <memory>
+#include <vector>
 
 #define READ_PERSONAL(name, size) readPersonal(_PKSMCORE_PERSONAL_FOLDER name, size)
 
@@ -84,6 +85,36 @@ namespace
     {
         static auto personal = READ_PERSONAL("personal7", personal7_size);
         return personal.get();
+    }
+
+        const std::vector<u8>& personal7AbilsHi()
+    {
+        static const std::vector<u8> abilsHi = []()
+        {
+            std::vector<u8> ret;
+            FILE* f = fopen(_PKSMCORE_PERSONAL_FOLDER "personal7_abils_hi.bin", "rb");
+            if (!f)
+            {
+                return ret; // vanilla personal7: no high bits
+            }
+            fseek(f, 0, SEEK_END);
+            size_t size = ftell(f);
+            rewind(f);
+            if (size != size_t(personal7_size / personal7_entrysize))
+            {
+                fclose(f);
+                throw std::runtime_error("personal7_abils_hi.bin size does not match");
+            }
+            ret.resize(size);
+            if (fread(ret.data(), 1, size, f) != size)
+            {
+                fclose(f);
+                throw std::runtime_error("Could not read all of personal7_abils_hi.bin");
+            }
+            fclose(f);
+            return ret;
+        }();
+        return abilsHi;
     }
 
     const u8* personal6()
@@ -282,7 +313,13 @@ namespace pksm
 
         Ability ability(u16 species, u8 n)
         {
-            return Ability{personal7()[species * personal7_entrysize + 0xB + n]};
+            u16 abil = personal7()[species * personal7_entrysize + 0xB + n];
+            const auto& hi = personal7AbilsHi();
+            if (!hi.empty() && species < hi.size() && (hi[species] & (1 << n)))
+            {
+                abil |= 0x100;
+            }
+            return Ability{abil};
         }
 
         u16 formStatIndex(u16 species)

@@ -295,17 +295,38 @@ namespace pksm
         LittleEndian::convertFrom<u32>(data + 0x10, v);
     }
 
-    Ability PK7::ability(void) const
+        Ability PK7::ability(void) const
     {
+        u16 abil = u16(data[0x14] | ((data[0x15] & 0x10) << 4));
+        if (abil & 0x100)
+        {
+            return Ability{abil};
+        }
+        // Fallback: high bit not stored — match the low byte against the
+        // resolved form's ability slots (unambiguous: no low-byte collisions).
+        u16 fs       = formSpecies();
+        u8 preferred = abilityNumber() >> 1;
+        if (preferred < 3 && u8(PersonalSMUSUM::ability(fs, preferred)) == data[0x14])
+        {
+            return PersonalSMUSUM::ability(fs, preferred);
+        }
+        for (u8 i = 0; i < 3; i++)
+        {
+            if (u8(PersonalSMUSUM::ability(fs, i)) == data[0x14])
+            {
+                return PersonalSMUSUM::ability(fs, i);
+            }
+        }
         return Ability{data[0x14]};
     }
 
     void PK7::ability(Ability v)
     {
         data[0x14] = u8(v);
+        data[0x15] = u8((data[0x15] & ~0x10) | ((u16(v) & 0x100) >> 4));
     }
 
-    void PK7::setAbility(u8 v)
+        void PK7::setAbility(u8 v)
     {
         u8 abilitynum;
 
@@ -328,12 +349,12 @@ namespace pksm
 
     u8 PK7::abilityNumber(void) const
     {
-        return data[0x15];
+        return data[0x15] & 7;
     }
 
     void PK7::abilityNumber(u8 v)
     {
-        data[0x15] = v;
+        data[0x15] = u8((data[0x15] & ~7) | (v & 7));
     }
 
     u16 PK7::markValue(void) const

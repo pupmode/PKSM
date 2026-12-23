@@ -1570,11 +1570,15 @@ namespace pksm
             }
             case GameVersion::US:
             case GameVersion::UM:
-            {
+                        {
                 static const std::set<Move> items = std::invoke(
                     []()
                     {
-                        return create_set_consecutive<Move>(Move::None, Move::ClangorousSoulblaze);
+                        auto ret = create_set_consecutive<Move>(Move::None, Move{728});
+                        ret.insert(Move{742});
+                        for (u16 i = 744; i <= 756; i++) ret.insert(Move{i});
+                        for (u16 i = 775; i <= 920; i++) ret.insert(Move{i});
+                        return ret;
                     });
                 return items;
             }
@@ -1776,7 +1780,7 @@ namespace pksm
                     []()
                     {
                         return create_set_consecutive<Species>(
-                            Species::Bulbasaur, Species::Zeraora);
+                            Species::Bulbasaur, Species::Pecharunt);
                     });
                 return items;
             }
@@ -2177,7 +2181,7 @@ namespace pksm
                     []()
                     {
                         return create_set_consecutive<Ability>(
-                            Ability::Stench, Ability::Neuroforce);
+                            Ability::Stench, Ability::FireMane);
                     });
                 return items;
             }
@@ -2320,7 +2324,7 @@ namespace pksm
                 return 920;
             case GameVersion::US:
             case GameVersion::UM:
-                return 959;
+                return 1023;
             case GameVersion::GE:
             case GameVersion::GP:
                 return 1057;
@@ -2380,7 +2384,7 @@ namespace pksm
                 return Move::MindBlown;
             case GameVersion::US:
             case GameVersion::UM:
-                return Move::ClangorousSoulblaze;
+                return Move{920};
             case GameVersion::GE:
             case GameVersion::GP:
                 return Move::DoubleIronBash;
@@ -2439,7 +2443,7 @@ namespace pksm
                 return Species::Marshadow;
             case GameVersion::US:
             case GameVersion::UM:
-                return Species::Zeraora;
+                return Species::Pecharunt;
             case GameVersion::GE:
             case GameVersion::GP:
                 return Species::Melmetal;
@@ -2489,7 +2493,7 @@ namespace pksm
                 return Ability::PrismArmor;
             case GameVersion::US:
             case GameVersion::UM:
-                return Ability::Neuroforce;
+                return Ability::FireMane;
             case GameVersion::GE:
             case GameVersion::GP:
                 return Ability::Neuroforce;
